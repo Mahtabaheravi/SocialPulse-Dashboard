@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <title>SocialPulse Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+     <!--sidebar-->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <h1 class="logo">SocialPulse</h1>
+        <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">Menu</button>
+      </div>
+      <div class="sidebar-panel">
+        <p class="sidebar-label">Menu</p>
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <button class="nav-btn active" data-view="postsView">
+            <i class="fa-solid fa-newspaper nav-icon" aria-hidden="true"></i>Posts Feed
+          </button>
+          <button class="nav-btn" data-view="usersView">
+            <i class="fa-solid fa-users nav-icon" aria-hidden="true"></i>Users <span id="usersCount" class="nav-count"></span>
+          </button>
+          <button class="nav-btn" data-view="todosView">
+            <i class="fa-solid fa-list-check nav-icon" aria-hidden="true"></i>Todo Tracker
+          </button>
+        </nav>
+        <p class="sidebar-label">Settings</p>
+        <button type="button" id="themeToggle" class="theme-toggle">
+          <i class="fa-solid fa-moon nav-icon icon-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun nav-icon icon-sun" aria-hidden="true"></i>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+        <div class="sidebar-stats">
+          <div class="mini-stat"><strong id="postsStat">0</strong><span>Posts</span></div>
+          <div class="mini-stat"><strong id="usersStat">0</strong><span>Users</span></div>
+        </div>
+      </div>
+    </aside>
+    <!--main content-->
+    <main class="content">
+      <!--loading-->
+      <div id="loader" class="loader hidden" role="status">Loading...</div>
+      <div id="errorBox" class="error-box hidden" role="alert"></div>
+    
+      <section id="postsView" class="view">
+        <div class="hero-banner">
+          <h2>Discover what people are sharing</h2>
+          <p>Browse posts, follow authors and track your tasks</p>
+          <span class="hero-shape s1"></span>
+          <span class="hero-shape s2"></span>
+          <span class="hero-shape s3"></span>
+          <span class="hero-shape s4"></span>
+          <span class="hero-shape s5"></span>
+        </div>
+        <header class="view-header">
+          <h2>Posts Feed</h2>
+        </header>
+        <!-- fiter -->
+        <form id="filterForm" class="filter-bar">
+          <input type="search" id="searchInput" placeholder="Search posts by title..." />
+          <select id="authorSelect">
+            <option value="all">All Users</option>
+          </select>
+          <button type="button" id="favoritesBtn" class="fav-filter-btn">Favorites Only</button>
+          <button type="button" id="resetBtn">Clear Filters</button>
+        </form>
+        <p id="noResults" class="empty-message hidden">No Results Found</p>
+        <div id="postsGrid" class="card-grid"></div>
+      </section>
+
+      <!--post-->
+      <section id="postDetailsView" class="view hidden">
+        <button id="backFromPostBtn" class="back-btn">Back</button>
+        <article id="postDetails"></article>
+        <div class="comments-header">
+          <h3>Comments</h3>
+          <span id="commentsCount" class="comments-count">0</span>
+        </div>
+        <div id="commentsList" class="comments-list"></div>
+      </section>
+
+      <section id="usersView" class="view hidden">
+        <header class="view-header">
+          <h2>Users</h2>
+        </header>
+        <div id="usersGrid" class="card-grid"></div>
+      </section>
+
+      <!--user profile-->
+      <section id="userProfileView" class="view hidden">
+        <button id="backFromProfileBtn" class="back-btn">Back</button>
+        <article id="userProfile"></article>
+        <h3>Posts by this user</h3>
+        <div id="userPostsList" class="card-grid"></div>
+      </section>
+
+      <!--todo tracker-->
+      <section id="todosView" class="view hidden">
+        <header class="view-header">
+          <h2>Todo Tracker</h2>
+        </header>
+        <div class="todo-stats">
+          <div class="stat"><span id="totalTodos">0</span> Total Tasks</div>
+          <div class="stat"><span id="completedTodos">0</span> Completed</div>
+          <div class="stat"><span id="pendingTodos">0</span> Pending</div>
+        </div>
+        <div class="todo-filters">
+          <button class="todo-filter-btn active" data-filter="all">All Tasks</button>
+          <button class="todo-filter-btn" data-filter="completed">Completed</button>
+          <button class="todo-filter-btn" data-filter="pending">Pending</button>
+        </div>
+        <ul id="todosList" class="todo-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/posts.js"></script>
+  <script src="js/users.js"></script>
+  <script src="js/todos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
